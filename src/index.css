@@ -1,0 +1,11 @@
+body {
+  font-family: var(--font-family-body);
+  background-color: rgb(10 14 10);
+  background-image:
+    linear-gradient(rgb(8 12 8 / 0.62), rgb(8 12 8 / 0.78)),
+    url('/hero-it.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
