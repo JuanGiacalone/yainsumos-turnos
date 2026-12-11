@@ -284,7 +284,7 @@ export default function App() {
             ) : (
               <>
                 {/* Ventajas */}
-                <Grid columns={{ minWidth: 200 }} gap={4}>
+                <Grid columns={{ minWidth: 200, max: 3, repeat: 'fit' }} gap={4} width="100%">
                   {PERKS.map((perk) => (
                     <Card key={perk.title} variant={perk.variant}>
                       <VStack gap={3}>
