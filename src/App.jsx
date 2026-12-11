@@ -89,16 +89,19 @@ const PERKS = [
     icon: ClockIcon,
     title: '30 minutos',
     description: 'La visita dura media hora. Si hace falta más tiempo, lo combinamos ahí.',
+    variant: 'green',
   },
   {
     icon: CalendarDaysIcon,
     title: 'Lunes a viernes, 10 a 18 hs',
     description: 'Elegí el día y el horario que te quede cómodo dentro de ese horario.',
+    variant: 'cyan',
   },
   {
     icon: ChatBubbleLeftRightIcon,
     title: 'Confirmamos por WhatsApp',
     description: 'Te escribimos al número que nos dejes para confirmar la visita.',
+    variant: 'teal',
   },
 ];
 
@@ -239,7 +242,7 @@ export default function App() {
                   status="success"
                   title="¡Listo! Tu turno quedó reservado."
                 />
-                <Card>
+                <Card variant="green">
                   <VStack gap={3}>
                     <HStack gap={2}>
                       <Icon icon={CheckCircleIcon} size="lg" color="accent" />
@@ -283,7 +286,7 @@ export default function App() {
                 {/* Ventajas */}
                 <Grid columns={{ minWidth: 200 }} gap={4}>
                   {PERKS.map((perk) => (
-                    <Card key={perk.title}>
+                    <Card key={perk.title} variant={perk.variant}>
                       <VStack gap={3}>
                         <Icon icon={perk.icon} size="lg" color="accent" />
                         <VStack gap={1}>
@@ -305,7 +308,7 @@ export default function App() {
 
                 {/* 1 · Fecha y horario */}
                 <VStack gap={4}>
-                  <Heading level={2}>1. Elegí el día y el horario</Heading>
+                  <Heading level={2} color="accent">1. Elegí el día y el horario</Heading>
                   <HStack gap={2} wrap="wrap">
                     {days.map((d) => (
                       <Button
@@ -342,7 +345,7 @@ export default function App() {
 
                 {/* 2 · Tus datos */}
                 <VStack gap={5}>
-                  <Heading level={2}>2. Dejanos tus datos</Heading>
+                  <Heading level={2} color="accent">2. Dejanos tus datos</Heading>
                   <Grid columns={{ minWidth: 260 }} gap={4}>
                     <TextInput
                       label="Nombre y apellido"
@@ -365,40 +368,48 @@ export default function App() {
                       status={errors.phone ? { type: 'error', message: errors.phone } : undefined}
                     />
                   </Grid>
-                  <TextInput
-                    label="Dirección de la visita"
-                    placeholder="Ej.: Rivadavia 1234, Mar del Plata"
-                    value={address}
-                    onChange={(v) => setAddress(v)}
-                    autoComplete="street-address"
-                    description="Calle, altura y barrio. Si es un comercio, agregá el nombre del local."
-                    status={errors.address ? { type: 'error', message: errors.address } : undefined}
-                  />
+                  <VStack hAlign="center">
+                    <TextInput
+                      label="Dirección de la visita"
+                      placeholder="Ej.: Rivadavia 1234, Mar del Plata"
+                      value={address}
+                      onChange={(v) => setAddress(v)}
+                      autoComplete="street-address"
+                      width="min(560px, 100%)"
+                      description="Calle, altura y barrio. Si es un comercio, agregá el nombre del local."
+                      status={errors.address ? { type: 'error', message: errors.address } : undefined}
+                    />
+                  </VStack>
                 </VStack>
 
                 <Divider />
 
                 {/* 3 · Motivo */}
                 <VStack gap={4}>
-                  <Heading level={2}>3. Contanos qué te pasa</Heading>
-                  <HStack gap={2} wrap="wrap">
-                    {REASONS.map((r) => (
-                      <Token
-                        key={r}
-                        label={r}
-                        color={reason === r ? 'green' : 'default'}
-                        onClick={() => setReason(r)}
-                      />
-                    ))}
-                  </HStack>
+                  <Heading level={2} color="accent">3. Contanos qué te pasa</Heading>
+                  <VStack hAlign="center">
+                    <HStack gap={2} wrap="wrap" hAlign="center">
+                      {REASONS.map((r) => (
+                        <Token
+                          key={r}
+                          label={r}
+                          color={reason === r ? 'green' : 'default'}
+                          onClick={() => setReason(r)}
+                        />
+                      ))}
+                    </HStack>
+                  </VStack>
                   {errors.reason && <Banner status="error" title={errors.reason} />}
-                  <TextArea
-                    label="Detalle (opcional)"
-                    placeholder="Contanos un poco más: qué equipo es, qué error aparece, si es urgente…"
-                    value={details}
-                    onChange={(v) => setDetails(v)}
-                    rows={4}
-                  />
+                  <VStack hAlign="center">
+                    <TextArea
+                      label="Detalle (opcional)"
+                      placeholder="Contanos un poco más: qué equipo es, qué error aparece, si es urgente…"
+                      value={details}
+                      onChange={(v) => setDetails(v)}
+                      width="min(640px, 100%)"
+                      rows={4}
+                    />
+                  </VStack>
                   <HStack gap={2}>
                     <Icon icon={WrenchScrewdriverIcon} size="sm" color="accent" />
                     <Text type="supporting" color="secondary">
