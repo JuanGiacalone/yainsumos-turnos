@@ -22,6 +22,7 @@ import {
   CheckCircleIcon,
   MapPinIcon,
   WrenchScrewdriverIcon,
+  TruckIcon,
 } from '@heroicons/react/24/outline';
 
 const WHATSAPP_YAINSUMOS = '5492235188130'; // YaInsumos · Mar del Plata
@@ -102,6 +103,18 @@ const PERKS = [
     title: 'Confirmamos por WhatsApp',
     description: 'Te escribimos al número que nos dejes para confirmar la visita.',
     variant: 'teal',
+  },
+  {
+    icon: TruckIcon,
+    title: 'Insumos a domicilio',
+    description: '¿Te quedaste sin tinta? Pedinos el cartucho o el accesorio y te lo llevamos.',
+    variant: 'yellow',
+    cta: {
+      label: 'Pedir por WhatsApp',
+      href: `https://wa.me/${WHATSAPP_YAINSUMOS}?text=${encodeURIComponent(
+        'Hola YaInsumos, quiero pedir insumos a domicilio. ¿Me pasás precios?',
+      )}`,
+    },
   },
 ];
 
@@ -223,11 +236,16 @@ export default function App() {
               <Heading level={1} type="display-1" weight="bold" justify="center">
                 Reservá tu visita técnica
               </Heading>
-              <Text type="large" color="secondary" justify="center">
-                ¿Te quedaste sin tinta, la compu no anda, el WiFi se corta o la impresora no
-                imprime? Elegí un horario de 30 minutos y te lo guardamos en la agenda. Nosotros
-                pasamos por tu dirección.
-              </Text>
+              <VStack gap={1} hAlign="center">
+                <Text type="large" color="secondary" justify="center">
+                  ¿Te quedaste sin tinta, la compu no anda, el WiFi se corta o la impresora no
+                  imprime?
+                </Text>
+                <Text type="large" weight="semibold" color="accent" justify="center">
+                  Elegí un horario de 30 minutos: te lo guardamos en la agenda y pasamos por tu
+                  dirección.
+                </Text>
+              </VStack>
               <HStack gap={1} hAlign="center">
                 <Icon icon={MapPinIcon} size="sm" color="accent" />
                 <Text type="supporting" color="secondary">
@@ -284,7 +302,7 @@ export default function App() {
             ) : (
               <>
                 {/* Ventajas */}
-                <Grid columns={{ minWidth: 200, max: 3, repeat: 'fit' }} gap={4} width="100%">
+                <Grid columns={{ minWidth: 200, max: 4, repeat: 'fit' }} gap={4} width="100%">
                   {PERKS.map((perk) => (
                     <Card key={perk.title} variant={perk.variant}>
                       <VStack gap={3}>
@@ -293,6 +311,17 @@ export default function App() {
                           <Text type="body" weight="bold">{perk.title}</Text>
                           <Text type="supporting" color="secondary">{perk.description}</Text>
                         </VStack>
+                        {perk.cta && (
+                          <Button
+                            label={perk.cta.label}
+                            variant="primary"
+                            size="sm"
+                            width="100%"
+                            href={perk.cta.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          />
+                        )}
                       </VStack>
                     </Card>
                   ))}
