@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { VStack, HStack } from '@astryxdesign/core/Layout';
 import { Center } from '@astryxdesign/core/Center';
 import { Section } from '@astryxdesign/core/Section';
@@ -465,6 +466,7 @@ export default function App() {
           </VStack>
         </Section>
       </VStack>
+      <Analytics />
     </Center>
   );
 }
