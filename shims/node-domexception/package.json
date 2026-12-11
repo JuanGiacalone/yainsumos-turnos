@@ -1,0 +1,8 @@
+{
+  "name": "node-domexception",
+  "version": "1.0.0",
+  "description": "Shim local: re-exporta el DOMException nativo de Node. El paquete original esta deprecado (Node >= 17 ya lo trae global).",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "MIT"
+}
