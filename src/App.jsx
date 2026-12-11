@@ -201,7 +201,7 @@ export default function App() {
   return (
     <Center role="main" axis="horizontal">
       <VStack hAlign="center" width="100%" padding={4}>
-        <Section width="100%" maxWidth={880} padding={6} paddingBlock={10} variant="section">
+        <Section width="100%" maxWidth={1120} padding={6} paddingBlock={10} variant="section">
           <VStack gap={6}>
             {/* Encabezado */}
             <VStack gap={3} hAlign="center">
@@ -326,7 +326,7 @@ export default function App() {
                   {slotsLoading ? (
                     <Text color="secondary">Buscando horarios disponibles…</Text>
                   ) : (
-                    <Grid columns={{ minWidth: 88 }} gap={2}>
+                    <Grid columns={{ minWidth: 96 }} gap={2}>
                       {slots.map((slot) => (
                         <Button
                           key={slot.time}
@@ -346,13 +346,15 @@ export default function App() {
                 {/* 2 · Tus datos */}
                 <VStack gap={5}>
                   <Heading level={2} color="accent">2. Dejanos tus datos</Heading>
-                  <Grid columns={{ minWidth: 260 }} gap={4}>
+                  <Grid columns={{ minWidth: 300 }} gap={4}>
                     <TextInput
                       label="Nombre y apellido"
                       placeholder="Ej.: María González"
                       value={name}
                       onChange={(v) => setName(v)}
                       autoComplete="name"
+                      width="100%"
+                      description="Para dirigirnos a vos, con tu nombre y apellido como figura."
                       status={errors.name ? { type: 'error', message: errors.name } : undefined}
                     />
                     <TextInput
@@ -364,29 +366,28 @@ export default function App() {
                       value={phone}
                       onChange={(v) => setPhone(v)}
                       autoComplete="tel"
+                      width="100%"
                       description="Con código de área. Sin 0 ni 15, lo normalizamos nosotros."
                       status={errors.phone ? { type: 'error', message: errors.phone } : undefined}
                     />
-                  </Grid>
-                  <VStack hAlign="center">
                     <TextInput
                       label="Dirección de la visita"
                       placeholder="Ej.: Rivadavia 1234, Mar del Plata"
                       value={address}
                       onChange={(v) => setAddress(v)}
                       autoComplete="street-address"
-                      width="min(560px, 100%)"
-                      description="Calle, altura y barrio. Si es un comercio, agregá el nombre del local."
+                      width="100%"
+                      description="Calle, altura y barrio. Agregá el local si es comercio."
                       status={errors.address ? { type: 'error', message: errors.address } : undefined}
                     />
-                  </VStack>
+                  </Grid>
                 </VStack>
 
                 <Divider />
 
                 {/* 3 · Motivo */}
                 <VStack gap={4}>
-                  <Heading level={2} color="accent">3. Contanos qué te pasa</Heading>
+                  <Heading level={2} color="accent">3. ¿Qué problema solucionamos?</Heading>
                   <VStack hAlign="center">
                     <HStack gap={2} wrap="wrap" hAlign="center">
                       {REASONS.map((r) => (
@@ -406,7 +407,7 @@ export default function App() {
                       placeholder="Contanos un poco más: qué equipo es, qué error aparece, si es urgente…"
                       value={details}
                       onChange={(v) => setDetails(v)}
-                      width="min(640px, 100%)"
+                      width="min(760px, 100%)"
                       rows={4}
                     />
                   </VStack>
