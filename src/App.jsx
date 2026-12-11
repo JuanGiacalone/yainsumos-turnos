@@ -25,6 +25,19 @@ import {
   TruckIcon,
 } from '@heroicons/react/24/outline';
 
+// Lee la respuesta como texto y recién ahí la parsea: si el servidor o la
+// plataforma devuelven HTML/texto (error 502, página de error), r.json()
+// tiraría "JSON.parse: unexpected character..." crudo en la pantalla.
+async function parseApiResponse(r, fallbackError) {
+  const text = await r.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    console.error('Respuesta no-JSON de la API:', r.status, text.slice(0, 200));
+    throw new Error(fallbackError);
+  }
+}
+
 const WHATSAPP_YAINSUMOS = '5492235188130'; // YaInsumos · Mar del Plata
 const REASONS = [
   'La compu no anda',
@@ -153,7 +166,10 @@ export default function App() {
     setTime('');
     fetch(`/api/availability?date=${date}`)
       .then(async (r) => {
-        const data = await r.json();
+        const data = await parseApiResponse(
+          r,
+          'No pudimos cargar los horarios. Probá de nuevo en un rato o escribinos por WhatsApp.',
+        );
         if (!r.ok) throw new Error(data.error || 'No pudimos cargar los horarios.');
         setSlots(data.slots);
         setMode(data.mode);
@@ -195,7 +211,10 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...booking, website: honeypot }),
       });
-      const data = await res.json();
+      const data = await parseApiResponse(
+        res,
+        'No pudimos guardar el turno. Probá de nuevo o escribinos por WhatsApp.',
+      );
       if (!res.ok) throw new Error(data.error || 'No pudimos guardar el turno.');
       setConfirmation(data.booking);
     } catch (e) {

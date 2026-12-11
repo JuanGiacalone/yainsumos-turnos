@@ -292,5 +292,23 @@ app.post('/api/bookings', rateLimitMiddleware(10, 60_000, 'book'), async (req, r
   }
 });
 
+// La API siempre responde JSON: sin estos handlers, Express devuelve su
+// página HTML de error y el front explota al parsearla (r.json()).
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'Ruta no encontrada.' });
+});
+
+// Express reconoce este handler por la firma de 4 argumentos.
+app.use((err, req, res, next) => {
+  if (!req.path?.startsWith('/api/')) return next(err);
+  const status = err?.status >= 400 && err?.status < 500 ? err.status : 500;
+  console.error('Error en la API:', String(err?.message || err).slice(0, 200));
+  res.status(status).json({
+    error:
+      status === 400
+        ? 'Revisá el formulario.'
+        : 'No pudimos procesar la solicitud. Probá de nuevo en un rato o escribinos por WhatsApp.',
+  });
+});
 
 export default app;
