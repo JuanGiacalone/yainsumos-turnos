@@ -3,9 +3,16 @@ import { google } from 'googleapis';
 export const TIME_ZONE = process.env.GOOGLE_TIMEZONE || 'America/Argentina/Buenos_Aires';
 export const CALENDAR_ID = process.env.GOOGLE_CALENDAR_ID || 'primary';
 
-const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-const rawKey = process.env.GOOGLE_PRIVATE_KEY || '';
-// En los .env la clave suele venir con \n literales: los restauramos.
+const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
+let rawKey = (process.env.GOOGLE_PRIVATE_KEY || '').trim();
+// En Vercel la clave puede venir con comillas externas: se las sacamos.
+// En los .env/local puede venir con \n literales: los restauramos.
+if (
+  (rawKey.startsWith('"') && rawKey.endsWith('"')) ||
+  (rawKey.startsWith("'") && rawKey.endsWith("'"))
+) {
+  rawKey = rawKey.slice(1, -1);
+}
 const key = rawKey.includes('\\n') ? rawKey.replace(/\\n/g, '\n') : rawKey;
 
 export const isGoogleConfigured = Boolean(email && key);
