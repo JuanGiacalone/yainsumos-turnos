@@ -10,8 +10,8 @@ Vite y un backend Express mínimo que guarda las credenciales de Google del lado
 ## Cómo correrla
 
 ```bash
-npm install
-npm run dev        # levanta API (localhost:3001) y web (localhost:5173) a la vez
+bun install
+bun run dev        # levanta API (localhost:3001) y web (localhost:5173) a la vez
 ```
 
 Sin credenciales de Google la app anda en **modo demo**: la disponibilidad es simulada y los
@@ -20,8 +20,8 @@ turnos quedan en `data/bookings.json`. Sirve para probar todo el circuito.
 Para producción:
 
 ```bash
-npm run build
-npm start          # sirve la API y el frontend compilado en el puerto 3001 (o $PORT)
+bun run build
+bun run start      # sirve la API y el frontend compilado en el puerto 3001 (o $PORT)
 ```
 
 ## Conectar Google Calendar (paso a paso)
@@ -47,7 +47,7 @@ tenga que iniciar sesión.
      (el servidor los vuelve a convertir). Ejemplo en `.env.example`.
    - `GOOGLE_CALENDAR_ID` = `primary` si es el calendario principal de esa cuenta; si fuera otro,
      va el ID que se ve en "Configuración del calendario → ID del calendario".
-7. Reiniciá con `npm run dev` (o `npm start`). En `/api/health` debería decir
+7. Reiniciá con `bun run dev` (o `bun run start`). En `/api/health` debería decir
    `"mode": "google"`.
 
 > Si tuvieran una cuenta de Google Workspace y prefirieran impersona­r (domain-wide delegation)
@@ -71,7 +71,7 @@ tenga que iniciar sesión.
 El repo está listo para Vercel (framework Vite detectado automáticamente):
 
 1. En [vercel.com](https://vercel.com) → "Add New Project" → importar `JuanGiacalone/yainsumos-turnos`.
-2. Dejar los valores por defecto (build: `npm run build`, output: `dist`).
+2. Dejar los valores por defecto (build: `bun run build`, output: `dist`; Vercel detecta `bun.lock` e instala con Bun).
 3. En **Environment Variables** cargar las mismas variables del `.env`:
    `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_CALENDAR_ID`, `GOOGLE_TIMEZONE`.
    Sin ellas, el sitio desplegado queda en modo demo (las reservas no persisten en Vercel:

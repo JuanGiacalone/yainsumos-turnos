@@ -4,7 +4,7 @@ Project-specific guidance for AI coding agents.
 
 <!-- ASTRYX:START -->
 Astryx v0.7.23 · 178 components
-CLI: run every command as `npx astryx <cmd>` (shown below as `astryx ...`).
+CLI: run every command as `bunx astryx <cmd>` (shown below as `astryx ...`).
 
 SETUP (once, in app entry e.g. main.tsx) — without these, components render unstyled:
   import "@astryxdesign/core/reset.css";

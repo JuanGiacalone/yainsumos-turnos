@@ -1,4 +1,4 @@
-// Arranque local / servidor persistente (`npm run dev` y `npm start`).
+// Arranque local / servidor persistente (`bun run dev` y `bun run start`).
 // En Vercel no se usa este archivo: la API corre como función serverless
 // desde api/index.js, que importa la misma app Express.
 import 'dotenv/config';

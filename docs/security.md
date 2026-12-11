@@ -18,7 +18,7 @@ La app está detrás de **Cloudflare** (anti-abuso de borde). Además, el códig
 | Logs sin datos personales (solo evento, fecha/hora e ID); errores de Google recortados | `server/app.js` |
 | `/api/health` mínimo (solo `ok` y `mode`) | `server/app.js` |
 | Aviso de uso de datos en el formulario | `src/App.jsx` |
-| `npm audit` limpio, lockfile commiteado, `allowScripts` pinneado por versión | `package.json` |
+| `bun audit` limpio, `bun.lock` commiteado, `trustedDependencies` acotado a los paquetes de Astryx | `package.json` |
 
 > Limitación conocida: el rate-limit en memoria es por instancia serverless. Frena ráfagas y scripts simples; el límite fuerte sigue siendo Cloudflare (ver abajo).
 
