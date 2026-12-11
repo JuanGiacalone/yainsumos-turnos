@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Variables de entorno — YaInsumos Turnos</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; color: #1c2420; margin: 0; font-size: 11pt; line-height: 1.4; }
+  header { background: #10140f; color: #fff; border-radius: 14px; padding: 22px 26px; display: flex; align-items: center; gap: 22px; }
+  header img { height: 64px; border-radius: 10px; }
+  header h1 { font-size: 20pt; margin: 0 0 4px; }
+  header p { margin: 0; color: #c9d4ca; font-size: 11pt; }
+  h2 { font-size: 14pt; margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #63b32a; }
+  h3 { font-size: 12pt; margin: 16px 0 4px; }
+  p, li { margin: 4px 0; }
+  ol, ul { margin: 6px 0 10px; padding-left: 22px; }
+  code, .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 10pt; background: #eef3ec; padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  pre { background: #141a13; color: #e8f2e4; padding: 12px 14px; border-radius: 10px; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9.5pt; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 10.5pt; }
+  th { background: #63b32a; color: #fff; text-align: left; padding: 8px 10px; }
+  td { border-bottom: 1px solid #d8e0d5; padding: 8px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f8f2; }
+  .paso { border: 1px solid #d8e0d5; border-radius: 12px; padding: 10px 14px; margin: 9px 0; break-inside: avoid; }
+  .paso .num { display: inline-block; background: #63b32a; color: #fff; font-weight: bold; border-radius: 50%; width: 26px; height: 26px; text-align: center; line-height: 26px; margin-right: 8px; }
+  .paso h3 { display: inline; margin: 0; }
+  .aviso { background: #fdf6e3; border: 1px solid #e6c860; border-radius: 10px; padding: 10px 14px; margin: 12px 0; break-inside: avoid; }
+  .ok { background: #eef7e6; border: 1px solid #8fce62; border-radius: 10px; padding: 10px 14px; margin: 12px 0; break-inside: avoid; }
+  .pie { margin-top: 28px; border-top: 1px solid #d8e0d5; padding-top: 10px; color: #6b776c; font-size: 10pt; text-align: center; }
+  a { color: #3d7d14; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../public/logo-yainsumos.png" alt="YaInsumos">
+  <div>
+    <h1>Variables de entorno</h1>
+    <p>YaInsumos Turnos — qué son, de dónde salen y cómo conseguirlas paso a paso</p>
+  </div>
+</header>
+
+<p style="margin-top:16px">La web de turnos se conecta con <b>Google Calendar</b> para mostrar los horarios libres y crear las visitas de 30 minutos. Para hacerlo necesita 4 variables de entorno. Sin ellas, la app funciona en <b>modo demo</b> (agenda simulada, sin persistencia real). Todas se obtienen gratis desde Google Cloud, sin tarjeta de crédito, y lleva unos 10 minutos hacerlo una sola vez.</p>
+
+<h2>Resumen</h2>
+<table>
+  <tr><th style="width:26%">Variable</th><th style="width:32%">Valor / ejemplo</th><th>¿De dónde sale?</th></tr>
+  <tr>
+    <td><code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code></td>
+    <td><code>turnos-yainsumos@TU-PROYECTO.iam.gserviceaccount.com</code></td>
+    <td>Google Cloud → IAM → Cuentas de servicio (paso 3)</td>
+  </tr>
+  <tr>
+    <td><code>GOOGLE_PRIVATE_KEY</code></td>
+    <td>Clave del archivo JSON, en una sola línea con <code>\n</code> literales</td>
+    <td>El archivo JSON descargado en el paso 4 (campo <code>private_key</code>)</td>
+  </tr>
+  <tr>
+    <td><code>GOOGLE_CALENDAR_ID</code></td>
+    <td><code>primary</code> o el ID del calendario elegido</td>
+    <td>Calendar → Configuración del calendario (paso 6)</td>
+  </tr>
+  <tr>
+    <td><code>GOOGLE_TIMEZONE</code></td>
+    <td><code>America/Argentina/Buenos_Aires</code></td>
+    <td>Ya viene lista: no hay que cambiarla</td>
+  </tr>
+  <tr>
+    <td><code>PORT</code> <span style="color:#6b776c">(solo local)</span></td>
+    <td><code>3001</code></td>
+    <td>Puerto del servidor local. En Vercel se ignora.</td>
+  </tr>
+</table>
+
+<div class="aviso"><b>Antes de empezar:</b> necesitás estar logueado con la cuenta de Google que tiene (o va a tener) el calendario de YaInsumos. Los pasos 1 a 4 se hacen en Google Cloud; el 5 y 6 en Google Calendar.</div>
+
+<h2>Cómo conseguirlas, paso a paso</h2>
+
+<div class="paso">
+  <span class="num">1</span><h3>Crear un proyecto en Google Cloud</h3>
+  <ol>
+    <li>Entrá a <b>console.cloud.google.com</b>.</li>
+    <li>Arriba, donde dice el nombre del proyecto → <b>Nuevo proyecto</b>.</li>
+    <li>Nombre: <code>yainsumos-turnos</code> → <b>Crear</b> → seleccionarlo en el selector de proyectos.</li>
+  </ol>
+</div>
+
+<div class="paso">
+  <span class="num">2</span><h3>Habilitar la API de Google Calendar</h3>
+  <ol>
+    <li><b>APIs y servicios → Biblioteca</b>.</li>
+    <li>Buscá <b>Google Calendar API</b> → <b>Habilitar</b>.</li>
+  </ol>
+  <p>Sin este paso, todas las consultas a la agenda fallan con error 403.</p>
+</div>
+
+<div class="paso">
+  <span class="num">3</span><h3>Crear la cuenta de servicio → <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code></h3>
+  <ol>
+    <li><b>IAM y administración → Cuentas de servicio → Crear cuenta de servicio</b>.</li>
+    <li>Nombre: <code>turnos-yainsumos</code> → Crear. El paso de "rol" se puede dejar vacío: esta cuenta no necesita permisos dentro de Google Cloud.</li>
+    <li>Google genera un email con formato <code>turnos-yainsumos@TU-PROYECTO.iam.gserviceaccount.com</code>. Ese valor es <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code>. Copialo.</li>
+  </ol>
+</div>
+
+<div class="paso">
+  <span class="num">4</span><h3>Crear la clave JSON → <code>GOOGLE_PRIVATE_KEY</code></h3>
+  <ol>
+    <li>Tocá la cuenta de servicio → pestaña <b>Claves</b> → <b>Agregar clave → Crear clave nueva → JSON → Crear</b>.</li>
+    <li>Se descarga un archivo <code>.json</code>. Es la única vez que se puede bajar: guardalo en un lugar seguro.</li>
+    <li>Adentro del JSON, el campo <code>private_key</code> es el valor de <code>GOOGLE_PRIVATE_KEY</code> (y <code>client_email</code> coincide con el email del paso 3).</li>
+  </ol>
+  <p>En las variables, la clave va <b>en una sola línea, con los saltos reemplazados por <code>\n</code> literales</b>, así:</p>
+  <pre>GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nABcDef...tu-clave...\n-----END PRIVATE KEY-----\n"</pre>
+  <p>El servidor vuelve a convertir los <code>\n</code> en saltos reales al arrancar. En Vercel se acepta con o sin las comillas externas.</p>
+</div>
+
+<div class="paso">
+  <span class="num">5</span><h3>Compartir el calendario con la cuenta de servicio (obligatorio)</h3>
+  <ol>
+    <li>Entrá a <b>calendar.google.com</b> con la cuenta dueña del calendario.</li>
+    <li>Engranaje → <b>Configuración → Compartir con personas específicas → Agregar personas</b>.</li>
+    <li>Pegá el email del paso 3, permiso <b>"Hacer cambios y administrar el uso compartido"</b> → Enviar.</li>
+  </ol>
+  <p>Solo lectura no alcanza: para crear turnos necesita permiso de escritura. No hay que atender ningún mail: es una cuenta automática y el acceso queda activo igual.</p>
+</div>
+
+<div class="paso">
+  <span class="num">6</span><h3>Elegir el calendario → <code>GOOGLE_CALENDAR_ID</code></h3>
+  <ul>
+    <li>Si los turnos van al calendario principal de la cuenta: <code>primary</code> (dejar como está).</li>
+    <li>Recomendado: crear un calendario separado "YaInsumos Turnos" (Calendar → Otros calendarios → Crear calendario nuevo). Su ID está en Configuración → <b>ID del calendario</b> (termina en <code>@group.calendar.google.com</code>): copiarlo tal cual.</li>
+  </ul>
+</div>
+
+<div class="paso">
+  <span class="num">7</span><h3>Dejar la zona horaria como está</h3>
+  <p><code>GOOGLE_TIMEZONE=America/Argentina/Buenos_Aires</code> ya viene configurada en el <code>.env.example</code>. No hay nada que conseguir.</p>
+</div>
+
+<h2>Dónde cargar las variables</h2>
+
+<h3>En tu computadora (desarrollo local)</h3>
+<p>Copiá <code>.env.example</code> como <code>.env</code> en la raíz del proyecto, completá los valores y reiniciá con <code>npm run dev</code>:</p>
+<pre>GOOGLE_SERVICE_ACCOUNT_EMAIL=turnos-yainsumos@TU-PROYECTO.iam.gserviceaccount.com
+GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+GOOGLE_CALENDAR_ID=primary
+GOOGLE_TIMEZONE=America/Argentina/Buenos_Aires
+PORT=3001</pre>
+
+<h3>En Vercel (producción)</h3>
+<ol>
+  <li><b>Project → Settings → Environment Variables</b>: cargar las 4 variables de Google (Production).</li>
+  <li><b>Deployments → Redeploy</b>: las variables nuevas no aplican a un deploy ya hecho.</li>
+  <li>La clave privada también va en una sola línea con <code>\n</code> literales.</li>
+</ol>
+
+<h2>Cómo verificar que quedó bien</h2>
+<div class="ok">
+  Abrí <code>https://TU-SITIO.vercel.app/api/health</code> (en local: <code>http://localhost:3001/api/health</code>).<br>
+  Tiene que responder <code>{"mode": "google"}</code>. Si dice <code>"mode": "demo"</code>, falta cargar alguna variable o quedó mal copiada (lo más común: la clave sin los <code>\n</code>).
+</div>
+
+<h2>Seguridad</h2>
+<ul>
+  <li>El archivo <code>.env</code> y el JSON de Google Cloud <b>nunca se suben a Git</b> (ya están en <code>.gitignore</code>) ni se comparten por mensaje.</li>
+  <li>Si alguna vez se filtra la clave: en Google Cloud → Cuentas de servicio → tu cuenta → <b>Claves</b>, borrar esa clave y crear una nueva. La anterior deja de funcionar al instante.</li>
+  <li>La cuenta de servicio no tiene contraseña ni acceso web: solo sirve para que esta app lea/escriba en el calendario compartido.</li>
+</ul>
+
+<div class="pie">
+  YaInsumos Turnos · El Cano 5898, Mar del Plata · Lun a Vie 10 a 18 hs<br>
+  Creada por <a href="https://giacatec.com.ar">Giacatec</a>
+</div>
+
+</body>
+</html>

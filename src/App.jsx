@@ -116,6 +116,7 @@ export default function App() {
   const [address, setAddress] = useState('');
   const [reason, setReason] = useState('');
   const [details, setDetails] = useState('');
+  const [honeypot, setHoneypot] = useState(''); // anti-bots: ningún humano lo completa
 
   const [touched, setTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -176,7 +177,7 @@ export default function App() {
       const res = await fetch('/api/bookings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(booking),
+        body: JSON.stringify({ ...booking, website: honeypot }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'No pudimos guardar el turno.');
@@ -410,6 +411,17 @@ export default function App() {
                 <Divider />
 
                 {/* Confirmación */}
+                {/* Honeypot: oculto para humanos, trampa para bots */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  style={{ display: 'none' }}
+                />
                 <VStack gap={3}>
                   {time && (
                     <Text type="body" justify="center">
@@ -427,6 +439,8 @@ export default function App() {
                   />
                   <Text type="supporting" color="secondary" justify="center">
                     Al confirmar, el turno se agenda y te llega la opción de avisarnos por WhatsApp.
+                    Usamos tu nombre, WhatsApp y dirección únicamente para coordinar la visita; no los
+                    compartimos con terceros.
                   </Text>
                 </VStack>
               </>
@@ -447,7 +461,7 @@ export default function App() {
               />
               <Text type="supporting" color="secondary" justify="center">
                 ¿Preferís hablar con una persona? Escribinos por{' '}
-                <Link href={`https://wa.me/${WHATSAPP_YAINSUMOS}`} target="_blank" type="supporting">
+                <Link href={`https://wa.me/${WHATSAPP_YAINSUMOS}`} target="_blank" rel="noopener noreferrer" type="supporting">
                   WhatsApp al +54 9 223 5188130
                 </Link>{' '}
                 o pasá por el local: El Cano 5898, Mar del Plata.
