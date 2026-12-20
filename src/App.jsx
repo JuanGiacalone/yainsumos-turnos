@@ -253,7 +253,7 @@ export default function App() {
                 <Badge label="Insumos a domicilio" variant="green" />
               </HStack>
               <Heading level={1} type="display-1" weight="bold" justify="center">
-                Reservá tu visita técnica
+                Reservá tu visita
               </Heading>
               <VStack gap={1} hAlign="center">
                 <Text type="large" color="secondary" justify="center">
